@@ -1,0 +1,19 @@
+*{
+    box-sizing: border-box;
+    margin: 0 auto;
+    background-color: #858585;
+}
+
+.conteiner1{
+    display: flex;
+    justify-content:center;
+    text-align:end;
+    background-color: #ffffff;
+    width: 500px;
+    height: 400px;
+}
+img{
+    width: 100px;
+    z-index: 1;
+    height: 100px;
+}
