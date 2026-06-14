@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>С Днём Рождения, Мама!</title>
+<style>
+  :root{
+    --bg1: #FFDEE9;
+    --bg2: #B5FFFC;
+    --card-bg: rgba(255,255,255,0.95);
+    --accent: #ff6b81;
+  }
+  html,body{
+    height:100%;
+    margin:0;
+    font-family: "Helvetica Neue", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    background: linear-gradient(135deg,var(--bg1),var(--bg2));
+    overflow:hidden;
+  }
+
+  /* full canvas for confetti/fireworks */
+  #fx {
+    position:fixed;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+  }
+
+  /* center card */
+  .wrap{
+    position:relative;
+    z-index:2;
+    min-height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:28px;
+    box-sizing:border-box;
+  }
+
+  .card{
+    width:min(760px,96vw);
+    background:var(--card-bg);
+    border-radius:18px;
+    box-shadow: 0 12px 40px rgba(0,0,0,0.12);
+    padding:36px;
+    text-align:center;
+    transform-origin:center;
+    animation: float 6s ease-in-out infinite;
+    overflow:hidden;
+    position:relative;
+  }
+
+  @keyframes float{
+    0%{ transform: translateY(0px) }
+    50%{ transform: translateY(-10px) }
+    100%{ transform: translateY(0px) }
+  }
+
+  .flower {
+    position:absolute;
+    top:18px;
+    right:18px;
+    width:96px;
+    opacity:0.95;
+  }
+
+  h1{
+    margin:0 0 6px 0;
+    font-size:34px;
+    letter-spacing:0.2px;
+    color:#333;
+  }
+  .sub{
+    color:#666;
+    margin-bottom:18px;
+    font-size:15px;
+  }
+
+  .message{
+    font-size:18px;
+    line-height:1.5;
+    color:#222;
+    margin:18px 0 26px;
+    white-space:pre-wrap;
+    text-align:left;
+    max-width:660px;
+    margin-left:auto;
+    margin-right:auto;
+    background:linear-gradient(90deg, rgba(255,255,255,0.6), rgba(255,255,255,0.9));
+    padding:18px;
+    border-radius:12px;
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+
+  .cta-row{
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    margin-top:8px;
+  }
+  .btn{
+    border:0;
+    padding:12px 18px;
+    border-radius:12px;
+    font-size:16px;
+    cursor:pointer;
+    background:linear-gradient(90deg,var(--accent),#ff9472);
+    color:white;
+    box-shadow:0 8px 18px rgba(255,107,129,0.18);
+  }
+  .btn.secondary{
+    background:transparent;
+    color:var(--accent);
+    border:2px solid rgba(255,107,129,0.16);
+    box-shadow:none;
+  }
+
+  footer.note{
+    margin-top:16px;
+    font-size:12px;
+    color:#777;
+  }
+
+  /* small mobile tweaks */
+  @media (max-width:420px){
+    h1{ font-size:26px; }
+    .message{ font-size:16px; padding:14px; }
+    .flower{ width:72px; }
+  }
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+
+<div class="wrap">
+  <div class="card" role="main" aria-live="polite">
+    <svg class="flower" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg" aria-hidden>
+      <defs>
+        <radialGradient id="g1" cx="50%" cy="30%">
+          <stop offset="0%" stop-color="#fff" stop-opacity="0.9"/>
+          <stop offset="100%" stop-color="#ff8fb3" stop-opacity="1"/>
+        </radialGradient>
+      </defs>
+      <g transform="translate(60,60)">
+        <!-- simple flower -->
+        <g>
+          <g id="petals" fill="url(#g1)">
+            <ellipse rx="24" ry="10" transform="rotate(0) translate(34,0)"></ellipse>
+            <ellipse rx="24" ry="10" transform="rotate(45) translate(34,0)"></ellipse>
+            <ellipse rx="24" ry="10" transform="rotate(90) translate(34,0)"></ellipse>
+            <ellipse rx="24" ry="10" transform="rotate(135) translate(34,0)"></ellipse>
+            <ellipse rx="24" ry="10" transform="rotate(180) translate(34,0)"></ellipse>
+            <ellipse rx="24" ry="10" transform="rotate(225) translate(34,0)"></ellipse>
+            <ellipse rx="24" ry="10" transform="rotate(270) translate(34,0)"></ellipse>
+            <ellipse rx="24" ry="10" transform="rotate(315) translate(34,0)"></ellipse>
+          </g>
+          <circle r="18" fill="#ffd36b" stroke="#ffb86b" stroke-width="2"></circle>
+        </g>
+      </g>
+    </svg>
+
+    <h1>Мамочка, с Днём Рождения!</h1>
+    <div class="sub">Тебе — самая тёплая, нежная и бесконечно любимая открытка.</div>
+
+    <div class="message" id="poem">
+Дорогая мама,
+Спасибо за тепло твоих рук, за твой смех и за ночи, когда ты не спала ради меня.
+Пусть каждый день приносит тебе улыбки, простые радости и море спокойствия.
+Я люблю тебя больше, чем слова могут сказать. Счастья тебе, здоровья и света в сердце.
+С любовью и благодарностью — твой ребёнок 💖
+  </div>
+</div>
+
+<script>
+/* --- simple confetti/fireworks on canvas --- */
+const canvas = document.getElementById('fx');
+const ctx = canvas.getContext('2d');
+let W = canvas.width = innerWidth;
+let H = canvas.height = innerHeight;
+window.addEventListener('resize', ()=>{ W=canvas.width=innerWidth; H=canvas.height=innerHeight; });
+
+/* particle engine */
+function rand(min,max){ return Math.random()*(max-min)+min; }
+class Particle{
+  constructor(x,y,color,vy){
+    this.x=x; this.y=y;
+    this.vx = rand(-3,3);
+    this.vy = vy!==undefined ? vy : rand(-8,-4);
+    this.life = 0;
+    this.ttl = rand(60,120);
+    this.size = rand(3,8);
+    this.color=color;
+    this.gravity = 0.12;
+  }
+  update(){
+    this.vy += this.gravity;
+    this.x += this.vx;
+    this.y += this.vy;
+    this.life++;
+  }
+  draw(){
+    ctx.beginPath();
+    ctx.fillStyle = this.color;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0,1 - this.life/this.ttl);
+    ctx.translate(this.x,this.y);
+    ctx.rotate(this.life*0.06);
+    ctx.fillRect(-this.size/2,-this.size/2,this.size,this.size);
+    ctx.restore();
+  }
+  alive(){ return this.life < this.ttl && this.y < H + 100; }
+}
+
+let particles = [];
+function burst(x,y,colors,count=50){
+  for(let i=0;i<count;i++){
+    const c = colors[Math.floor(Math.random()*colors.length)];
+    const p = new Particle(x,y,c, rand(-7,-2));
+    p.vx = rand(-6,6);
+    p.vy = rand(-8, -2);
+    p.ttl = rand(50,160);
+    particles.push(p);
+  }
+}
+
+/* gentle background confetti */
+function gentleSpawn(){
+  // spawn from top
+  let x = rand(0,W);
+  let p = new Particle(x, -10, `hsl(${Math.floor(rand(0,360))}deg 80% 60%)`);
+  p.vx = rand(-0.6,0.6);
+  p.vy = rand(0.4,1.2);
+  p.gravity = 0.01;
+  p.size = rand(6,12);
+  p.ttl = rand(200,400);
+  particles.push(p);
+}
+
+let gentleTimer = 0;
+function animate(){
+  requestAnimationFrame(animate);
+  ctx.clearRect(0,0,W,H);
+
+  gentleTimer++;
+  if(gentleTimer % 6 === 0 && particles.length < 220) gentleSpawn();
+
+  // draw soft overlay glow
+  ctx.fillStyle = 'rgba(255,255,255,0.02)';
+  ctx.fillRect(0,0,W,H);
+
+  for(let i = particles.length-1; i>=0; i--){
+    let p = particles[i];
+    p.update();
+    p.draw();
+    if(!p.alive()) particles.splice(i,1);
+  }
+}
+animate();
+
+/* tiny chime sound (base64 data URI small piano-ish) */
+const chimeBase64 = "data:audio/mp3;base64,//uQZAAAAAAAAAAAAAAAAAAAAAAAWGluZwAAAA8AAAACAAACcQCAgICAgICAgICAgICAgICAgICAgICAg";
+let audio;
+function playChime(){
+  if(!audio){
+    audio = new Audio();
+    // the above base64 is placeholder very tiny silence-friendly; many clients block autoplay
+    // try to play a short generated beep using WebAudio if allowed
+    try{
+      const ctx = new (window.AudioContext || window.webkitAudioContext)();
+      const o = ctx.createOscillator();
+      const g = ctx.createGain();
+      o.type = 'sine';
+      o.frequency.value = 880;
+      o.connect(g);
+      g.connect(ctx.destination);
+      g.gain.value = 0.0001;
+      // ramp up a bit
+      g.gain.linearRampToValueAtTime(0.02, ctx.currentTime + 0.02);
+      o.start();
+      g.gain.exponentialRampToValueAtTime(0.00001, ctx.currentTime + 1.2);
+      o.stop(ctx.currentTime + 1.25);
+    }catch(e){
+      // fallback: try playing empty tiny mp3
+      audio.src = chimeBase64;
+      audio.play().catch(()=>{});
+    }
+  } else {
+    audio.play().catch(()=>{});
+  }
+}
+
+/* Accessibility: allow keyboard trigger for reveal via Enter */
+document.addEventListener('keydown', (e)=>{
+  if(e.key === "Enter"){
+    document.getElementById('revealBtn').click();
+  }
+});
+</script>
+</body>
+</html>

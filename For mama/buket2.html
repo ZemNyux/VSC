@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>С Днём Рождения, мамочка! </title>
+<style>
+  body, html {
+    margin: 0; padding: 0; height: 100%; overflow: hidden;
+    background: linear-gradient(135deg, #ffeef5, #ffbad4);
+    display: flex; justify-content: center; align-items: center;
+    image-rendering: crisp-edges;
+  }
+  svg { width: 92vw; height: 92vh; max-width: 500px; }
+  text { font-family: Georgia, serif; fill: #fff; text-anchor: middle; }
+</style>
+</head>
+<body>
+
+<svg viewBox="0 0 600 800">
+  <!-- Фон с лёгким свечением -->
+  <defs>
+    <radialGradient id="glow">
+      <stop offset="0%" stop-color="#fff5fb"/>
+      <stop offset="100%" stop-color="#ffb3d1"/>
+    </radialGradient>
+  </defs>
+  <rect width="600" height="800" fill="url(#glow)"/>
+
+  <!-- Большой реалистичный букет (только SVG, без canvas) -->
+  <g transform="translate(300,520)" id="bouquet">
+    
+    <!-- Стебли -->
+    <path d="M-90-280Q-110-150-80-20Q-70 20-60 80" stroke="#0a4" stroke-width="14" fill="none"/>
+    <path d="M-30-300Q-40-160-20-30Q-10 20 0 80" stroke="#0a4" stroke-width="16" fill="none"/>
+    <path d="M40-290Q50-140 30 0Q20 40 10 80" stroke="#0a4" stroke-width="15" fill="none"/>
+    <path d="M100-270Q120-130 90 20Q80 60 70 80" stroke="#0a4" stroke-width="13" fill="none"/>
+
+    <!-- Листья -->
+    <ellipse cx="-120" cy="-80" rx="40" ry="100" fill="#0a6" opacity="0.8" transform="rotate(-40 -120 -80)"/>
+    <ellipse cx="110" cy="-60" rx="45" ry="110" fill="#0a6" opacity="0.8" transform="rotate(50 110 -60)"/>
+    <ellipse cx="-50" cy="-140" rx="35" ry="90" fill="#0b7" transform="rotate(-70 -50 -140)"/>
+
+    <!-- Красные розы -->
+    <g transform="translate(-40,-220)">
+      <circle cx="140" r="80" fill="#ff3366"/>
+      <circle cx="110" cy="-30" r="70" fill="#ff4477"/>
+      <circle cx="-110" cy="-20" r="65" fill="#ee2255"/>
+      <circle cx="0" cy="-100" r="90" fill="#ff1144"/>
+    </g>
+
+    <!-- Розовые и белые розы -->
+    <circle cx="90" cy="-180" r="85" fill="#ff99bb"/>
+    <circle cx="-100" cy="-160" r="78" fill="#ffb3cc"/>
+    <circle cx="20" cy="-260" r="82" fill="#ffffff" stroke="#ffdddd" stroke-width="8"/>
+    <circle cx="-150" cy="-200" r="70" fill="#fff0f8"/>
+
+    <!-- Мелкие цветочки -->
+    <circle cx="140" cy="-100" r="50" fill="#ff99bb"/>
+    <circle cx="-170" cy="-80" r="45" fill="#ffffff"/>
+
+    <!-- Объём и тень лепестков (светлые блики) -->
+    <circle cx="-35" cy="-230" r="50" fill="#fff" opacity="0.4"/>
+    <circle cx="5" cy="-240" r="45" fill="#fff" opacity="0.35"/>
+    <circle cx="85" cy="-190" r="40" fill="#fff" opacity="0.3"/>
+
+  </g>
+
+  <!-- Лёгкая анимация колыхания -->
+  <animateTransform
+    href="#bouquet"
+    attributeName="transform"
+    type="translate"
+    values="300,520; 300,515; 300,525; 300,520"
+    dur="8s"
+    repeatCount="indefinite"/>
+
+  <!-- Надпись -->
+  <text x="300" y="720" font-size="48" font-weight="bold" text-shadow="0 0 20px #0008">
+    С Днём Рождения,
+  </text>
+  <text x="300" y="780" font-size="54" font-style="italic">мамочка! </text>
+
+  <!-- Падающие лепестки (очень лёгкие) -->
+  <circle r="8" fill="#ff99bb" opacity="0.8">
+    <animate attributeName="cy" values="0;900" dur="12s" repeatCount="indefinite"/>
+    <animate attributeName="cx" values="100;150;120;180;140" dur="12s" repeatCount="indefinite"/>
+  </circle>
+  <circle r="10" fill="#ffffff" opacity="0.7">
+    <animate attributeName="cy" values="-50;850" dur="15s" repeatCount="indefinite" begin="2s"/>
+    <animate attributeName="cx" values="450;400;480;420" dur="15s" repeatCount="indefinite" begin="2s"/>
+  </circle>
+  <circle r="7" fill="#ff3366" opacity="0.8">
+    <animate attributeName="cy" values="-30;870" dur="10s" repeatCount="indefinite" begin="4s"/>
+    <animate attributeName="cx" values="200;250;220" dur="10s" repeatCount="indefinite" begin="4s"/>
+  </circle>
+</svg>
+
+</body>
+</html>
